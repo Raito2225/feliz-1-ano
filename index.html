@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz 1 ano, meu amor ❤</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#ff4d7e; --rosa-claro:#ffb3c8; --vinho:#7a1238; --creme:#fff6f0;
+    --fundo1:#2a0a1c; --fundo2:#5c1239; --dourado:#f6c56f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;color:#fff;overflow-x:hidden;
+    background:linear-gradient(160deg,var(--fundo1),var(--fundo2) 50%,#3b0a28);
+    background-attachment:fixed;min-height:100vh;
+  }
+  .script{font-family:'Great Vibes',cursive;font-weight:400}
+  .serif{font-family:'Playfair Display',serif}
+
+  /* ---------- Corações flutuando ---------- */
+  #ceu{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .coracao-bg{position:absolute;bottom:-40px;opacity:.0;animation:subir linear forwards}
+  @keyframes subir{
+    0%{transform:translateY(0) translateX(0) rotate(0);opacity:0}
+    10%{opacity:.7}
+    100%{transform:translateY(-110vh) translateX(var(--desvio)) rotate(var(--giro));opacity:0}
+  }
+
+  /* ---------- Tela de abertura ---------- */
+  #abertura{
+    position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at center,#5c1239,#1a0511);transition:opacity 1s ease,visibility 1s;
+    text-align:center;padding:24px;cursor:pointer;
+  }
+  #abertura.fechada{opacity:0;visibility:hidden}
+  .envelope{position:relative;width:220px;height:150px;margin-bottom:36px;animation:flutuar 3s ease-in-out infinite}
+  .envelope .corpo{position:absolute;inset:0;background:#f7d6dd;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .envelope .aba{position:absolute;top:0;left:0;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-top:85px solid #eab4c1;transform-origin:top;z-index:2}
+  .envelope .selo{position:absolute;left:50%;top:62px;transform:translate(-50%,-50%);font-size:42px;z-index:3;animation:pulsar 1.2s ease-in-out infinite}
+  @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes pulsar{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.18)}}
+  #abertura h1{font-size:clamp(40px,10vw,72px);color:var(--rosa-claro);text-shadow:0 0 25px rgba(255,77,126,.6)}
+  #abertura p{margin-top:10px;opacity:.8;letter-spacing:2px;font-size:14px;animation:piscar 2s ease-in-out infinite}
+  @keyframes piscar{0%,100%{opacity:.4}50%{opacity:1}}
+
+  /* ---------- Layout geral ---------- */
+  main{position:relative;z-index:1}
+  section{min-height:100vh;padding:90px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .titulo{font-size:clamp(44px,9vw,80px);color:var(--rosa-claro);margin-bottom:10px;text-shadow:0 0 20px rgba(255,77,126,.45)}
+  .subtitulo{font-size:clamp(15px,3.5vw,19px);opacity:.85;max-width:620px;margin:0 auto 40px;line-height:1.7}
+  .revelar{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+  .revelar.visivel{opacity:1;transform:none}
+
+  /* ---------- Hero ---------- */
+  #inicio .nomes{font-size:clamp(56px,14vw,130px);line-height:1.1;color:#fff;text-shadow:0 0 30px rgba(255,77,126,.8)}
+  #inicio .nomes span{color:var(--rosa);display:inline-block;animation:batida 1.3s ease-in-out infinite}
+  @keyframes batida{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+  #inicio .data{font-size:clamp(16px,4vw,22px);letter-spacing:6px;margin-top:16px;color:var(--dourado)}
+  .seta{margin-top:60px;font-size:28px;animation:flutuar 2s infinite;opacity:.7;text-decoration:none;color:#fff}
+
+  /* ---------- Contador ---------- */
+  .contador{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .bloco{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,179,200,.3);backdrop-filter:blur(8px);
+    border-radius:18px;padding:20px 10px;min-width:92px;box-shadow:0 10px 30px rgba(0,0,0,.25)
+  }
+  .bloco b{display:block;font-family:'Playfair Display',serif;font-size:clamp(30px,8vw,46px);color:var(--rosa-claro)}
+  .bloco small{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.75}
+  .curiosidades{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:720px;width:100%}
+  .curiosidades div{background:rgba(255,77,126,.12);border-radius:14px;padding:16px;font-size:14px;line-height:1.5}
+  .curiosidades b{display:block;font-size:22px;color:var(--dourado);font-family:'Playfair Display',serif}
+  #faltam{margin-top:40px;font-size:15px;opacity:.9}
+  #faltam b{color:var(--dourado)}
+
+  /* ---------- Carta ---------- */
+  .carta{
+    background:var(--creme);color:#4a1a2c;max-width:680px;width:100%;padding:44px 34px;border-radius:6px;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);text-align:left;position:relative;
+    background-image:repeating-linear-gradient(transparent,transparent 33px,rgba(122,18,56,.09) 34px);
+  }
+  .carta::before{content:'💌';position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:50px}
+  .carta h3{font-family:'Great Vibes',cursive;font-size:42px;color:var(--vinho);margin-bottom:18px;font-weight:400}
+  #texto-carta{font-family:'Playfair Display',serif;font-size:clamp(16px,3.8vw,19px);line-height:34px;white-space:pre-line;min-height:200px}
+  #texto-carta::after{content:'|';animation:piscar 0.8s infinite;color:var(--rosa)}
+  #texto-carta.fim::after{content:''}
+  .assinatura{font-family:'Great Vibes',cursive;font-size:36px;color:var(--vinho);text-align:right;margin-top:22px;opacity:0;transition:opacity 1.5s}
+  .assinatura.visivel{opacity:1}
+
+  /* ---------- Linha do tempo ---------- */
+  .linha{position:relative;max-width:760px;width:100%;margin-top:10px}
+  .linha::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(var(--rosa),var(--dourado));transform:translateX(-50%);border-radius:3px}
+  .momento{position:relative;width:50%;padding:0 34px 44px;text-align:right}
+  .momento:nth-child(even){margin-left:50%;text-align:left}
+  .momento::after{content:'❤';position:absolute;top:2px;right:-13px;font-size:22px;color:var(--rosa);text-shadow:0 0 12px var(--rosa)}
+  .momento:nth-child(even)::after{right:auto;left:-13px}
+  .momento .quando{color:var(--dourado);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .momento h4{font-family:'Playfair Display',serif;font-size:22px;margin:4px 0 6px}
+  .momento p{font-size:14px;opacity:.85;line-height:1.6}
+  @media(max-width:640px){
+    .linha::before{left:14px}
+    .momento,.momento:nth-child(even){width:100%;margin-left:0;text-align:left;padding:0 0 36px 46px}
+    .momento::after,.momento:nth-child(even)::after{left:3px;right:auto}
+  }
+
+  /* ---------- Galeria ---------- */
+  .galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 26px;max-width:1100px;width:100%}
+  .polaroid{
+    background:#fff;padding:12px 12px 16px;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.45);
+    transform:rotate(var(--rot));transition:transform .4s ease,box-shadow .4s;cursor:pointer;position:relative
+  }
+  .polaroid:hover{transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 25px 55px rgba(255,77,126,.35)}
+  .polaroid::before{content:'';position:absolute;top:-12px;left:50%;width:80px;height:24px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,220,230,.75)}
+  .polaroid .foto{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f2d5dd}
+  .polaroid .sem-foto{width:100%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd1dc,#ff8fab);color:#7a1238;font-size:13px;padding:10px;gap:6px}
+  .polaroid .sem-foto span{font-size:44px}
+  .polaroid figcaption{font-family:'Great Vibes',cursive;color:#5c1239;font-size:25px;margin-top:10px;line-height:1.1}
+
+  #lightbox{position:fixed;inset:0;background:rgba(15,2,9,.94);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+  #lightbox.aberto{display:flex}
+  #lightbox img{max-width:92vw;max-height:76vh;border-radius:8px;box-shadow:0 0 60px rgba(255,77,126,.4)}
+  #lightbox p{font-family:'Great Vibes',cursive;font-size:34px;color:var(--rosa-claro);margin-top:16px}
+  #lightbox button{position:absolute;background:none;border:none;color:#fff;font-size:42px;cursor:pointer;padding:10px;opacity:.8}
+  #lb-fechar{top:10px;right:16px}#lb-ant{left:6px;top:50%}#lb-prox{right:6px;top:50%}
+
+  /* ---------- GIFs ---------- */
+  .gifs{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-width:1000px}
+  .gifs img{width:min(300px,85vw);border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.4);border:4px solid rgba(255,179,200,.5)}
+  /* animação romântica feita em CSS (funciona mesmo sem gifs) */
+  .cena{position:relative;width:min(340px,85vw);height:240px;border-radius:18px;overflow:hidden;
+        background:linear-gradient(#1b0b33,#5c1239 70%,#ff8fab);box-shadow:0 15px 40px rgba(0,0,0,.4);border:4px solid rgba(255,179,200,.5)}
+  .cena .lua{position:absolute;top:22px;right:34px;width:46px;height:46px;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px #fff3c4}
+  .cena .estrela{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:piscar 2s infinite}
+  .cena .par{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:70px;animation:flutuar 3s ease-in-out infinite}
+  .cena .mini{position:absolute;font-size:20px;animation:subirMini 3s ease-in infinite;opacity:0}
+  @keyframes subirMini{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translateY(-140px) scale(1.2);opacity:0}}
+
+  /* ---------- Razões ---------- */
+  .cartas-razoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:900px;width:100%}
+  .razao{perspective:900px;height:170px;cursor:pointer}
+  .razao .gira{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+  .razao.virada .gira{transform:rotateY(180deg)}
+  .razao .lado{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+  .razao .frente{background:linear-gradient(135deg,var(--rosa),#c2185b);font-family:'Playfair Display',serif;font-size:42px}
+  .razao .frente small{position:absolute;bottom:12px;font-family:'Poppins';font-size:11px;letter-spacing:2px;opacity:.8}
+  .razao .verso{background:var(--creme);color:#5c1239;transform:rotateY(180deg);font-size:14px;line-height:1.5;font-weight:600}
+
+  /* ---------- Frases ---------- */
+  .frase-box{max-width:720px;min-height:170px;display:flex;align-items:center;justify-content:center}
+  #frase{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,5vw,30px);line-height:1.5;transition:opacity .8s}
+  .botao{
+    margin-top:30px;background:linear-gradient(135deg,var(--rosa),#c2185b);color:#fff;border:none;border-radius:40px;
+    padding:15px 34px;font-family:'Poppins';font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(255,77,126,.45);
+    transition:transform .2s
+  }
+  .botao:hover{transform:scale(1.07)}
+  .botao.claro{background:rgba(255,255,255,.15);box-shadow:none;border:1px solid rgba(255,255,255,.4)}
+
+  /* ---------- Promessas ---------- */
+  .promessas{list-style:none;max-width:620px;width:100%;text-align:left}
+  .promessas li{background:rgba(255,255,255,.07);border-left:4px solid var(--dourado);border-radius:10px;padding:16px 20px;margin-bottom:14px;font-size:16px;line-height:1.6}
+  .promessas li::before{content:'✨ '}
+
+  /* ---------- Pergunta final ---------- */
+  #pergunta .botoes{display:flex;gap:20px;justify-content:center;align-items:center;margin-top:20px;min-height:80px;position:relative}
+  #btn-nao{position:relative;transition:all .25s}
+  #resposta{display:none;margin-top:30px}
+  #resposta .titulo{font-size:clamp(40px,9vw,70px)}
+
+  footer{position:relative;z-index:1;text-align:center;padding:40px 20px 60px;opacity:.7;font-size:14px}
+
+  /* ---------- Botão de música ---------- */
+  #musica-btn{position:fixed;bottom:20px;right:20px;z-index:40;width:54px;height:54px;border-radius:50%;border:none;
+    background:linear-gradient(135deg,var(--rosa),#c2185b);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 25px rgba(255,77,126,.5);display:none}
+  #musica-btn.tocando{animation:girar 4s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+
+  /* ---------- Chuva de corações (comemoração) ---------- */
+  .confete{position:fixed;top:-40px;z-index:70;pointer-events:none;animation:cair linear forwards}
+  @keyframes cair{to{transform:translateY(115vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<!-- ======================================================================
+     ✏️  PERSONALIZE AQUI  (é só trocar os textos entre aspas)
+     ====================================================================== -->
+<script>
+const CONFIG = {
+  // Nomes (aparecem no topo da página)
+  nomeDele:  "Matheus",
+  nomeDela:  "Maria",
+
+  // Como você chama ela (usado na carta e nas mensagens)
+  apelido: "minha carrapatinha",
+
+  // Data em que vocês começaram a namorar (ano, mês, dia)
+  inicio: { ano: 2025, mes: 12, dia: 12 },
+
+  // Música de fundo: coloque um arquivo "musica.mp3" nesta pasta.
+  // Se não quiser música, deixe "" (vazio).
+  musica: "musica.mp3",
+
+  // A carta (vai aparecendo como se estivesse sendo digitada).
+  carta:
+`Hoje faz um ano que a minha vida ganhou outra cor.
+
+Um ano de risadas bobas, de conversas que não queriam acabar, de abraços que viraram meu lugar favorito no mundo.
+
+Obrigado por cada dia ao meu lado, por me entender até quando eu não falo nada, e por me fazer querer ser alguém melhor todos os dias.
+
+Se esse foi só o primeiro ano, eu mal posso esperar pelos próximos.
+
+Eu te amo hoje, amanhã e em todos os dias que vierem.`,
+  assinatura: "Com todo o meu amor, Matheus ❤",
+
+  // Fotos: coloque os arquivos na pasta "fotos" e ajuste os nomes e as legendas.
+  // Se a foto não existir, aparece um espaço rosa lembrando de colocar a foto.
+  fotos: [
+    { arquivo: "fotos/01.jpg", legenda: "Nosso primeiro encontro" },
+    { arquivo: "fotos/02.jpeg", legenda: "Aquele dia perfeito" },
+    { arquivo: "fotos/03.jpeg", legenda: "Meu sorriso favorito" },
+    { arquivo: "fotos/04.jpeg", legenda: "Nós dois ❤" },
+    { arquivo: "fotos/05.jpeg", legenda: "Pra sempre lembrar" },
+    { arquivo: "fotos/06.jpeg", legenda: "Minha pessoa" },
+    { arquivo: "fotos/07.jpeg", legenda: "Viagem inesquecível" },
+    { arquivo: "fotos/08.jpeg", legenda: "Te amo!" },
+  ],
+
+  // GIFs: coloque arquivos .gif na pasta "gifs" e liste aqui.
+  // (A animação do casal sob a lua sempre aparece, mesmo sem gifs.)
+  gifs: [
+    // "gifs/abraco.gif",
+    // "gifs/beijo.gif",
+  ],
+
+  // Linha do tempo: momentos marcantes do relacionamento.
+  momentos: [
+    { quando: "Dez/2025", titulo: "O começo de tudo", texto: "O dia em que decidimos ser nós dois." },
+    { quando: "Jan/2026", titulo: "Primeira viagem",  texto: "Escreva aqui uma lembrança especial." },
+    { quando: "Mar/2026", titulo: "Um dia inesquecível", texto: "Aquele momento que só a gente entende." },
+    { quando: "Jun/2026", titulo: "Dia dos Namorados", texto: "Nosso primeiro 12 de junho juntos." },
+    { quando: "Dez/2026", titulo: "1 ano!", texto: "E isso é só o começo da nossa história." },
+  ],
+
+  // Razões pelas quais eu te amo (ela vira as cartinhas tocando nelas)
+  razoes: [
+    "Seu sorriso, que melhora qualquer dia ruim",
+    "O jeito que você me olha",
+    "Seu abraço, que é a minha casa",
+    "Sua risada (principalmente das minhas piadas ruins)",
+    "Você me faz querer ser melhor",
+    "Seu cuidado com as pessoas",
+    "A paz que eu sinto do seu lado",
+    "Porque com você tudo fica mais leve",
+    "Seus olhos",
+    "Simplesmente por você ser você",
+  ],
+
+  // Frases que aparecem ao tocar no botão
+  frases: [
+    "Em um mar de pessoas, meus olhos sempre vão procurar você.",
+    "Você é o meu lugar favorito no mundo.",
+    "Se eu tivesse que escolher de novo, eu escolheria você. Em todas as vidas.",
+    "Te amar é a coisa mais fácil que eu já fiz.",
+    "Meu dia só fica completo quando tem você nele.",
+    "Contigo, até o silêncio é bom.",
+    "Você chegou e fez morada no meu coração.",
+    "Um ano ao seu lado e ainda sinto borboletas no estômago.",
+    "Você é a minha resposta preferida para tudo.",
+    "Minha carrapatinha: grudou em mim e eu nunca mais quero que solte.",
+    "Eu não sei o que o futuro guarda, mas sei que quero você nele.",
+    "Amar você é o meu melhor hábito.",
+    "Obrigado por ser minha calma e minha bagunça favorita.",
+  ],
+
+  // Promessas para o próximo ano
+  promessas: [
+    "Continuar te fazendo rir todos os dias",
+    "Estar do seu lado nos dias bons e nos difíceis",
+    "Criar muitas memórias novas com você",
+    "Nunca deixar de te dizer o quanto eu te amo",
+    "Te escolher, de novo e de novo, todos os dias",
+  ],
+};
+</script>
+
+<!-- ====================================================================== -->
+
+<div id="ceu"></div>
+
+<div id="abertura">
+  <div class="envelope">
+    <div class="corpo"></div><div class="aba"></div><div class="selo">💖</div>
+  </div>
+  <h1 class="script">Tenho algo pra você</h1>
+  <p>toque para abrir</p>
+</div>
+
+<audio id="audio" loop></audio>
+<button id="musica-btn" title="Música">♫</button>
+
+<main>
+  <section id="inicio">
+    <div class="revelar">
+      <p class="data" id="data-inicio"></p>
+      <h1 class="nomes script"><b id="n1"></b> <span>❤</span> <b id="n2"></b></h1>
+      <p class="data">1 ANO DE NÓS DOIS</p>
+    </div>
+    <a href="#tempo" class="seta">⌄</a>
+  </section>
+
+  <section id="tempo">
+    <h2 class="titulo script revelar">Juntos há...</h2>
+    <div class="contador revelar">
+      <div class="bloco"><b id="c-dias">0</b><small>dias</small></div>
+      <div class="bloco"><b id="c-horas">0</b><small>horas</small></div>
+      <div class="bloco"><b id="c-min">0</b><small>minutos</small></div>
+      <div class="bloco"><b id="c-seg">0</b><small>segundos</small></div>
+    </div>
+    <div class="curiosidades revelar">
+      <div><b id="q-beijos">0</b>segundos te amando</div>
+      <div><b id="q-batidas">0</b>batidas de coração por você (mais ou menos 😄)</div>
+      <div><b id="q-semanas">0</b>semanas de nós dois</div>
+    </div>
+    <p id="faltam" class="revelar"></p>
+  </section>
+
+  <section id="carta">
+    <h2 class="titulo script revelar">Uma cartinha pra você</h2>
+    <div class="carta revelar">
+      <h3 id="saudacao"></h3>
+      <div id="texto-carta"></div>
+      <div class="assinatura" id="assinatura"></div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <h2 class="titulo script revelar">Nossa história</h2>
+    <p class="subtitulo revelar">Alguns dos momentos que fizeram esse ano ser tão especial.</p>
+    <div class="linha" id="linha"></div>
+  </section>
+
+  <section id="fotos">
+    <h2 class="titulo script revelar">Nossos momentos</h2>
+    <p class="subtitulo revelar">Cada foto guarda um pedacinho da nossa história. Toque para ver de pertinho.</p>
+    <div class="galeria" id="galeria"></div>
+  </section>
+
+  <section id="gif-sec">
+    <h2 class="titulo script revelar">Eu e você</h2>
+    <div class="gifs revelar" id="gifs">
+      <div class="cena" id="cena">
+        <div class="lua"></div>
+        <div class="par">👩‍❤️‍👨</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="razoes">
+    <h2 class="titulo script revelar">Razões pelas quais eu te amo</h2>
+    <p class="subtitulo revelar">Toque nas cartinhas pra descobrir (spoiler: são muito mais que essas).</p>
+    <div class="cartas-razoes revelar" id="cartas-razoes"></div>
+  </section>
+
+  <section id="frases">
+    <h2 class="titulo script revelar">Pra você lembrar sempre</h2>
+    <div class="frase-box revelar"><p id="frase"></p></div>
+    <button class="botao revelar" id="btn-frase">Mais uma 💕</button>
+  </section>
+
+  <section id="promessas-sec">
+    <h2 class="titulo script revelar">Pro nosso segundo ano</h2>
+    <p class="subtitulo revelar">Eu prometo...</p>
+    <ul class="promessas" id="promessas"></ul>
+  </section>
+
+  <section id="pergunta">
+    <div id="perguntando">
+      <h2 class="titulo script revelar">Uma última pergunta...</h2>
+      <p class="subtitulo revelar" style="font-size:22px">Você aceita passar mais um ano (e todos os outros) comigo?</p>
+      <div class="botoes revelar">
+        <button class="botao" id="btn-sim">Sim! 💖</button>
+        <button class="botao claro" id="btn-nao">Não</button>
+      </div>
+    </div>
+    <div id="resposta">
+      <h2 class="titulo script">Eu sabia! 🥰</h2>
+      <p class="subtitulo">Feliz 1 ano, <span class="apelido"></span>. Te amo infinitamente.</p>
+      <div style="font-size:80px;animation:flutuar 2s infinite">💑</div>
+    </div>
+  </section>
+</main>
+
+<footer>Feito com todo o amor do mundo, só pra você ❤</footer>
+
+<div id="lightbox">
+  <button id="lb-fechar">×</button>
+  <button id="lb-ant">‹</button>
+  <img id="lb-img" alt="">
+  <p id="lb-leg"></p>
+  <button id="lb-prox">›</button>
+</div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const C = CONFIG;
+  const inicio = new Date(C.inicio.ano, C.inicio.mes - 1, C.inicio.dia, 0, 0, 0);
+  const aniversario = new Date(C.inicio.ano + 1, C.inicio.mes - 1, C.inicio.dia, 0, 0, 0);
+  const pad = n => String(n).padStart(2, "0");
+  const fmt = n => n.toLocaleString("pt-BR");
+
+  /* ---------- Textos básicos ---------- */
+  $("#n1").textContent = C.nomeDele;
+  $("#n2").textContent = C.nomeDela;
+  $("#data-inicio").textContent = `${pad(C.inicio.dia)} · ${pad(C.inicio.mes)} · ${C.inicio.ano}`;
+  $("#saudacao").textContent = `Para você, ${C.apelido}`;
+  $("#assinatura").textContent = C.assinatura;
+  document.querySelectorAll(".apelido").forEach(e => e.textContent = C.apelido);
+
+  /* ---------- Corações subindo no fundo ---------- */
+  const ceu = $("#ceu");
+  const simbolos = ["❤", "💕", "💖", "💗", "✨", "🌹"];
+  function coracaoFundo() {
+    const el = document.createElement("span");
+    el.className = "coracao-bg";
+    el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = 12 + Math.random() * 22 + "px";
+    el.style.setProperty("--desvio", (Math.random() * 160 - 80) + "px");
+    el.style.setProperty("--giro", (Math.random() * 120 - 60) + "deg");
+    el.style.animationDuration = 8 + Math.random() * 8 + "s";
+    el.style.color = "#ff7aa2";
+    ceu.appendChild(el);
+    setTimeout(() => el.remove(), 17000);
+  }
+  setInterval(coracaoFundo, 550);
+
+  /* ---------- Chuva de corações ---------- */
+  function chuva(qtd = 80) {
+    for (let i = 0; i < qtd; i++) {
+      setTimeout(() => {
+        const el = document.createElement("span");
+        el.className = "confete";
+        el.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = 16 + Math.random() * 26 + "px";
+        el.style.animationDuration = 3 + Math.random() * 3 + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6500);
+      }, i * 40);
+    }
+  }
+
+  /* ---------- Música ---------- */
+  const audio = $("#audio"), btnMusica = $("#musica-btn");
+  if (C.musica) {
+    audio.src = C.musica;
+    audio.addEventListener("canplay", () => btnMusica.style.display = "block", { once: true });
+  }
+  btnMusica.onclick = () => audio.paused ? audio.play() : audio.pause();
+  audio.onplay = () => btnMusica.classList.add("tocando");
+  audio.onpause = () => btnMusica.classList.remove("tocando");
+
+  /* ---------- Abertura ---------- */
+  $("#abertura").addEventListener("click", () => {
+    $("#abertura").classList.add("fechada");
+    if (C.musica) audio.play().catch(() => {});
+    chuva(60);
+  });
+
+  /* ---------- Contador ---------- */
+  function atualizar() {
+    const agora = new Date();
+    let s = Math.max(0, Math.floor((agora - inicio) / 1000));
+    const total = s;
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    $("#c-dias").textContent = fmt(d);
+    $("#c-horas").textContent = pad(h);
+    $("#c-min").textContent = pad(m);
+    $("#c-seg").textContent = pad(s);
+    $("#q-beijos").textContent = fmt(total);
+    $("#q-batidas").textContent = fmt(Math.floor(total * 1.2));
+    $("#q-semanas").textContent = fmt(Math.floor(d / 7));
+
+    const falta = aniversario - agora;
+    if (falta > 0) {
+      const fd = Math.floor(falta / 86400000), fh = Math.floor(falta / 3600000) % 24;
+      const fm = Math.floor(falta / 60000) % 60, fs = Math.floor(falta / 1000) % 60;
+      $("#faltam").innerHTML = `Faltam <b>${fd}d ${pad(fh)}h ${pad(fm)}m ${pad(fs)}s</b> para o nosso 1 ano 💍`;
+    } else {
+      $("#faltam").innerHTML = `<b>🎉 Feliz 1 ano de namoro! 🎉</b>`;
+    }
+  }
+  atualizar();
+  setInterval(atualizar, 1000);
+
+  /* ---------- Carta (efeito de digitação) ---------- */
+  let cartaIniciada = false;
+  function digitarCarta() {
+    if (cartaIniciada) return;
+    cartaIniciada = true;
+    const alvo = $("#texto-carta"), texto = C.carta;
+    let i = 0;
+    (function passo() {
+      alvo.textContent = texto.slice(0, ++i);
+      if (i < texto.length) {
+        const c = texto[i - 1];
+        setTimeout(passo, c === "\n" ? 350 : /[.,!?]/.test(c) ? 220 : 35);
+      } else {
+        alvo.classList.add("fim");
+        $("#assinatura").classList.add("visivel");
+      }
+    })();
+  }
+
+  /* ---------- Linha do tempo ---------- */
+  $("#linha").innerHTML = C.momentos.map(m => `
+    <div class="momento revelar">
+      <div class="quando">${m.quando}</div>
+      <h4>${m.titulo}</h4>
+      <p>${m.texto}</p>
+    </div>`).join("");
+
+  /* ---------- Galeria ---------- */
+  const galeria = $("#galeria");
+  const fotosOk = [];
+  C.fotos.forEach((f, idx) => {
+    const fig = document.createElement("figure");
+    fig.className = "polaroid revelar";
+    fig.style.setProperty("--rot", (Math.random() * 10 - 5).toFixed(1) + "deg");
+    const img = new Image();
+    img.className = "foto";
+    img.alt = f.legenda;
+    img.loading = "lazy";
+    img.src = f.arquivo;
+    img.onerror = () => {
+      const ph = document.createElement("div");
+      ph.className = "sem-foto";
+      ph.innerHTML = `<span>📷</span>coloque a foto<br><small>${f.arquivo}</small>`;
+      img.replaceWith(ph);
+      fig.dataset.semFoto = "1";
+    };
+    const cap = document.createElement("figcaption");
+    cap.textContent = f.legenda;
+    fig.append(img, cap);
+    fig.onclick = () => { if (!fig.dataset.semFoto) abrirLightbox(idx); };
+    galeria.appendChild(fig);
+  });
+
+  let lbIdx = 0;
+  const lb = $("#lightbox");
+  const validas = () => C.fotos.map((f, i) => i).filter(i => !galeria.children[i].dataset.semFoto);
+  function abrirLightbox(i) {
+    lbIdx = i;
+    $("#lb-img").src = C.fotos[i].arquivo;
+    $("#lb-leg").textContent = C.fotos[i].legenda;
+    lb.classList.add("aberto");
+  }
+  function mover(dir) {
+    const v = validas(); if (!v.length) return;
+    let pos = v.indexOf(lbIdx);
+    pos = (pos + dir + v.length) % v.length;
+    abrirLightbox(v[pos]);
+  }
+  $("#lb-fechar").onclick = () => lb.classList.remove("aberto");
+  $("#lb-ant").onclick = e => { e.stopPropagation(); mover(-1); };
+  $("#lb-prox").onclick = e => { e.stopPropagation(); mover(1); };
+  lb.onclick = e => { if (e.target === lb) lb.classList.remove("aberto"); };
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("aberto")) return;
+    if (e.key === "Escape") lb.classList.remove("aberto");
+    if (e.key === "ArrowRight") mover(1);
+    if (e.key === "ArrowLeft") mover(-1);
+  });
+  let toqueX = null;
+  lb.addEventListener("touchstart", e => toqueX = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (toqueX === null) return;
+    const dx = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
+    toqueX = null;
+  });
+
+  /* ---------- GIFs + cena animada ---------- */
+  const cena = $("#cena");
+  for (let i = 0; i < 25; i++) {
+    const e = document.createElement("div");
+    e.className = "estrela";
+    e.style.left = Math.random() * 100 + "%";
+    e.style.top = Math.random() * 55 + "%";
+    e.style.animationDelay = Math.random() * 2 + "s";
+    cena.appendChild(e);
+  }
+  for (let i = 0; i < 6; i++) {
+    const e = document.createElement("div");
+    e.className = "mini";
+    e.textContent = ["❤", "💕", "💗"][i % 3];
+    e.style.left = 38 + Math.random() * 24 + "%";
+    e.style.bottom = "80px";
+    e.style.animationDelay = i * 0.5 + "s";
+    cena.appendChild(e);
+  }
+  C.gifs.forEach(src => {
+    const img = new Image();
+    img.src = src; img.alt = "gif romântico";
+    img.onerror = () => img.remove();
+    $("#gifs").appendChild(img);
+  });
+
+  /* ---------- Razões ---------- */
+  $("#cartas-razoes").innerHTML = C.razoes.map((r, i) => `
+    <div class="razao">
+      <div class="gira">
+        <div class="lado frente">${i + 1}<small>TOQUE</small></div>
+        <div class="lado verso">${r}</div>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll(".razao").forEach(c => c.onclick = () => c.classList.toggle("virada"));
+
+  /* ---------- Frases ---------- */
+  let ultimaFrase = -1;
+  function novaFrase() {
+    let i;
+    do { i = Math.floor(Math.random() * C.frases.length); } while (i === ultimaFrase && C.frases.length > 1);
+    ultimaFrase = i;
+    const el = $("#frase");
+    el.style.opacity = 0;
+    setTimeout(() => { el.textContent = `“${C.frases[i]}”`; el.style.opacity = 1; }, 400);
+  }
+  novaFrase();
+  $("#btn-frase").onclick = novaFrase;
+
+  /* ---------- Promessas ---------- */
+  $("#promessas").innerHTML = C.promessas.map(p => `<li class="revelar">${p}</li>`).join("");
+
+  /* ---------- Pergunta final ---------- */
+  const btnNao = $("#btn-nao");
+  const fugir = () => {
+    const x = Math.random() * 240 - 120, y = Math.random() * 160 - 80;
+    btnNao.style.transform = `translate(${x}px, ${y}px)`;
+  };
+  btnNao.addEventListener("mouseenter", fugir);
+  btnNao.addEventListener("touchstart", e => { e.preventDefault(); fugir(); }, { passive: false });
+  btnNao.addEventListener("click", fugir);
+  $("#btn-sim").onclick = () => {
+    $("#perguntando").style.display = "none";
+    $("#resposta").style.display = "block";
+    chuva(150);
+  };
+
+  /* ---------- Revelar ao rolar ---------- */
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("visivel");
+      if (e.target.classList.contains("carta")) setTimeout(digitarCarta, 600);
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".revelar").forEach(el => obs.observe(el));
+})();
+</script>
+</body>
+</html>
