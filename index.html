@@ -136,7 +136,6 @@
   .gif-card figcaption{font-family:'Great Vibes',cursive;font-size:28px;color:var(--rosa-claro);margin-top:10px}
   .anim{display:block;width:100%;aspect-ratio:300/220;border-radius:18px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.4);border:4px solid rgba(255,179,200,.5)}
   .anim *{transform-box:fill-box}
-  .anim .olhos{transform-origin:center;animation:piscarOlho 4s infinite}
   @keyframes piscarOlho{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 
   /* carrapatinhos */
@@ -144,7 +143,6 @@
   .tk-ela{animation:abracoEla 3.2s ease-in-out infinite}
   @keyframes abracoEle{0%,15%,85%,100%{transform:translateX(0) rotate(0)}40%,60%{transform:translateX(22px) rotate(8deg) scale(1.03,.97)}}
   @keyframes abracoEla{0%,15%,85%,100%{transform:translateX(0) rotate(0)}40%,60%{transform:translateX(-22px) rotate(-8deg) scale(1.03,.97)}}
-  .carrapatos .pernas{transform-origin:center;animation:mexer .35s ease-in-out infinite alternate}
   @keyframes mexer{to{transform:scaleX(1.06) rotate(2deg)}}
   .pop-coracao{transform-origin:center;transform:scale(0);animation:popCoracao 3.2s ease-in-out infinite}
   @keyframes popCoracao{0%,35%{transform:scale(0)}48%{transform:scale(1.9)}55%,62%{transform:scale(1.6)}75%,100%{transform:scale(0)}}
@@ -222,6 +220,101 @@
   /* ---------- Chuva de corações (comemoração) ---------- */
   .confete{position:fixed;top:-40px;z-index:70;pointer-events:none;animation:cair linear forwards}
   @keyframes cair{to{transform:translateY(115vh) rotate(720deg)}}
+
+  section{position:relative}
+  main{overflow-x:clip}
+
+  /* ---------- Trava até o dia 12/12 ---------- */
+  #trava{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:24px;background:radial-gradient(circle at center,#5c1239,#14030c);transition:opacity 1.2s,visibility 1.2s;overflow-y:auto}
+  #trava.aberta{opacity:0;visibility:hidden}
+  #trava .cadeado{font-size:50px;animation:balancar 2.5s ease-in-out infinite;margin-bottom:6px}
+  @keyframes balancar{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  #trava h1{font-size:clamp(40px,10vw,68px);color:var(--rosa-claro);text-shadow:0 0 25px rgba(255,77,126,.6);line-height:1.1}
+  #trava .sub{opacity:.85;margin:10px 0 26px;font-size:15px;line-height:1.6}
+  #trava .sub b{color:var(--dourado)}
+  .trava-casal{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-bottom:14px;position:relative}
+  .trava-casal svg{width:92px;height:76px;overflow:visible;animation:quicar 1.6s ease-in-out infinite}
+  .trava-casal svg:last-child{animation-delay:.8s}
+  .trava-casal .meio{font-size:30px;animation:batida 1.3s ease-in-out infinite;margin-bottom:30px}
+  .trava-casal .balao-fixo{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:#fff;color:#7a1238;font-size:13px;font-weight:600;
+    padding:6px 14px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .trava-casal .balao-fixo::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+  #trava-senha{display:none;flex-direction:column;align-items:center;gap:12px;margin-top:10px}
+  #trava-senha input{font-family:'Poppins';font-size:18px;text-align:center;padding:12px 18px;border-radius:30px;border:2px solid var(--rosa-claro);
+    background:rgba(255,255,255,.1);color:#fff;outline:none;width:min(280px,80vw)}
+  #trava-senha input::placeholder{color:rgba(255,255,255,.5)}
+  #trava-senha .botao{margin-top:4px}
+  #senha-erro{min-height:20px;font-size:14px;color:var(--rosa-claro)}
+  .tremer{animation:tremer .4s}
+  @keyframes tremer{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .tag-previa{position:fixed;top:10px;left:10px;z-index:95;background:var(--dourado);color:#5c1239;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+
+  /* ---------- Carrapatinhos espalhados ---------- */
+  .olhos{transform-box:fill-box;transform-origin:center;animation:piscarOlho 4s infinite}
+  .pernas{transform-box:fill-box;transform-origin:center;animation:mexer .35s ease-in-out infinite alternate}
+  @keyframes quicar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .mascote{position:absolute;width:74px;height:62px;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .mascote svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3));animation:quicar 1.6s ease-in-out infinite}
+  .mascote.andando{bottom:14px;left:-90px;animation:andar var(--dur,24s) linear infinite}
+  .mascote.andando .vira{width:100%;height:100%;animation:virar var(--dur,24s) linear infinite}
+  .mascote.andando svg{animation-duration:.45s}
+  @keyframes andar{0%{left:-90px}48%,50%{left:calc(100% + 10px)}98%,100%{left:-90px}}
+  @keyframes virar{0%,48.9%{transform:scaleX(1)}49%,98.9%{transform:scaleX(-1)}99%,100%{transform:scaleX(1)}}
+  .balao{position:absolute;bottom:100%;left:50%;background:#fff;color:#7a1238;font-size:13px;font-weight:600;padding:6px 12px;border-radius:14px;
+    white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:balaoIn 2.4s ease forwards;pointer-events:none;z-index:5}
+  .balao::after{content:'';position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+  @keyframes balaoIn{0%{opacity:0;transform:translate(-50%,8px) scale(.6)}12%,80%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,0)}}
+
+  /* ---------- Modal (cartinhas e vales) ---------- */
+  .modal{position:fixed;inset:0;z-index:75;background:rgba(15,2,9,.8);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.aberto{display:flex}
+  .modal-papel{position:relative;background:var(--creme);color:#4a1a2c;max-width:480px;width:100%;border-radius:10px;padding:40px 28px 30px;text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.5);animation:modalIn .5s cubic-bezier(.3,1.5,.5,1);max-height:88vh;overflow-y:auto;
+    background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(122,18,56,.08) 32px)}
+  @keyframes modalIn{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+  .modal-x{position:absolute;top:6px;right:12px;background:none;border:none;font-size:32px;color:#7a1238;cursor:pointer}
+  .modal-papel small{letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#b0476d}
+  .modal-papel h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;color:var(--vinho);line-height:1.1;margin:6px 0 16px}
+  .modal-papel .msg{font-family:'Playfair Display',serif;font-size:18px;line-height:32px;white-space:pre-line;text-align:left}
+  .modal-papel .assin{font-family:'Great Vibes',cursive;font-size:30px;color:var(--vinho);text-align:right;margin-top:14px}
+  .modal-emoji{font-size:60px}
+
+  /* ---------- Abra quando... ---------- */
+  .envelopes{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px;max-width:900px;width:100%}
+  .env{position:relative;height:162px;background:#f7d6dd;border-radius:8px;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.35);color:#7a1238;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:12px;transition:transform .3s;overflow:hidden;text-align:center}
+  .env::before{content:'';position:absolute;top:0;left:0;right:0;height:70px;background:#eab4c1;clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .5s;transform-origin:top}
+  .env .selo-env{position:absolute;top:48px;left:50%;transform:translateX(-50%);font-size:26px;z-index:2;transition:opacity .4s}
+  .env small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.7}
+  .env b{font-family:'Playfair Display',serif;font-size:15px;line-height:1.25}
+  .env:hover{transform:translateY(-6px) rotate(-1.5deg)}
+  .env.lida::before{transform:scaleY(.25)}
+  .env.lida .selo-env{opacity:.35}
+
+  /* ---------- Vales ---------- */
+  .vales{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;max-width:980px;width:100%}
+  .vale{position:relative;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff6f0,#ffe0ea);color:#5c1239;border-radius:14px;
+    padding:18px 16px;text-align:left;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.3);border:2px dashed #ff8fab;overflow:hidden;transition:transform .2s}
+  .vale:hover{transform:scale(1.03)}
+  .vale .ico{font-size:36px;flex-shrink:0}
+  .vale b{display:block;font-family:'Playfair Display',serif;font-size:17px;line-height:1.3}
+  .vale small{font-size:13px;opacity:.8}
+  .vale .carimbo{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-14deg) scale(2.2);opacity:0;border:3px solid #d81b60;color:#d81b60;
+    font-weight:700;padding:3px 10px;border-radius:6px;letter-spacing:2px;font-size:14px;transition:all .45s cubic-bezier(.3,1.6,.5,1);background:rgba(255,255,255,.8)}
+  .vale.resgatado{cursor:default}
+  .vale.resgatado:hover{transform:none}
+  .vale.resgatado .carimbo{opacity:1;transform:translateY(-50%) rotate(-14deg) scale(1)}
+  .vale.resgatado .ico,.vale.resgatado .txt{opacity:.45}
+
+  /* ---------- Raspadinha ---------- */
+  .raspa{position:relative;width:min(360px,88vw);height:210px;border-radius:18px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.45);
+    background:linear-gradient(135deg,#fff6f0,#ffd1dc);color:#7a1238;display:flex;align-items:center;justify-content:center;padding:22px;border:4px solid rgba(246,197,111,.8)}
+  .raspa .premio{font-family:'Playfair Display',serif;font-size:20px;line-height:1.5;font-weight:700;white-space:pre-line}
+  #raspa-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .9s}
+
+  /* ---------- Fogos ---------- */
+  #fogos{position:fixed;inset:0;width:100%;height:100%;z-index:65;pointer-events:none}
 </style>
 </head>
 <body>
@@ -326,12 +419,141 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
     "Nunca deixar de te dizer o quanto eu te amo",
     "Te escolher, de novo e de novo, todos os dias",
   ],
+
+  // ---------- TRAVA ----------
+  // A página fica trancada (com contagem regressiva) até esta data e hora.
+  // Para VOCÊ ver a página antes, abra o link com ?previa no final.
+  //   Ex.: https://seuusuario.github.io/feliz-1-ano/?previa
+  // Para desligar a trava, troque por:  travarAte: null,
+  travarAte: { ano: 2026, mes: 12, dia: 12, hora: 0 },
+
+  // Senha pedida quando a data chegar. Deixe "" (vazio) para não pedir senha.
+  // Ex.: senha: "12122025"  (ela pode digitar com ou sem barras: 12/12/2025)
+  senha: "",
+  dicaSenha: "Dica: a data em que tudo começou 💕",
+
+  // ---------- ABRA QUANDO... ----------
+  abraQuando: [
+    { emoji: "🥺", titulo: "estiver com saudade", mensagem:
+`Fecha os olhos e lembra do nosso último abraço. Sentiu?
+
+Eu também tô com saudade agora, pode ter certeza. Me manda uma mensagem, que logo, logo eu tô aí te apertando.
+
+Saudade é só o amor lembrando que você é importante demais pra mim.` },
+    { emoji: "🌧️", titulo: "estiver triste", mensagem:
+`Ei, carrapatinha. Dias ruins existem, mas eles passam, e eu vou estar do seu lado em todos eles.
+
+Você é muito mais forte do que imagina. Respira fundo, bebe uma água e me chama.
+
+Eu quero cuidar de você.` },
+    { emoji: "🌙", titulo: "não conseguir dormir", mensagem:
+`Imagina eu do seu lado fazendo cafuné até você pegar no sono...
+
+Agora pensa numa coisa boa que a gente vai fazer junto em breve.
+
+Boa noite, meu amor. Sonha comigo (de preferência).` },
+    { emoji: "😂", titulo: "quiser rir", mensagem:
+`Lembra que você namora alguém que te chama de carrapatinha e fez um site cheio de carrapatos desenhados pra te declarar amor.
+
+Pronto, já pode rir. 😄` },
+    { emoji: "💔", titulo: "a gente brigar", mensagem:
+`Se a gente brigou, saiba que nem por um segundo eu deixei de te amar.
+
+Nenhuma briga é maior do que o que a gente tem. Eu prefiro ficar bem com você do que ter razão.
+
+Vem cá, vamos conversar com calma?` },
+    { emoji: "🌷", titulo: "duvidar de si mesma", mensagem:
+`Você é linda, inteligente e incrível, mesmo nos dias em que não se sente assim.
+
+Eu te escolhi, e te escolho de novo todos os dias. Nunca duvide disso.` },
+    { emoji: "❤️", titulo: "quiser saber o quanto eu te amo", mensagem:
+`Mais do que ontem e menos do que amanhã.
+
+Todos os dias. Sem exceção.` },
+  ],
+
+  // ---------- VALES-PRESENTE ----------
+  // Quando ela resgata um vale, aparece o carimbo "RESGATADO".
+  // Se quiser receber um aviso no WhatsApp quando ela resgatar, coloque seu número
+  // com 55 + DDD, só números. Ex.: whatsapp: "5575999999999"
+  whatsapp: "",
+  vales: [
+    { emoji: "🍝", titulo: "Vale um jantar romântico", detalhe: "No lugar que você escolher" },
+    { emoji: "🎬", titulo: "Vale escolher o filme", detalhe: "Sem nenhuma reclamação (prometo tentar)" },
+    { emoji: "💆‍♀️", titulo: "Vale uma massagem", detalhe: "30 minutos, sem pressa" },
+    { emoji: "🫂", titulo: "Vale um dia de carrapatinha grudada", detalhe: "Eu não saio de perto o dia inteiro" },
+    { emoji: "🍫", titulo: "Vale um docinho surpresa", detalhe: "É só pedir, a qualquer hora" },
+    { emoji: "🏳️", titulo: "Vale ganhar uma discussão", detalhe: "Use com sabedoria 😅" },
+    { emoji: "🌅", titulo: "Vale um passeio surpresa", detalhe: "Eu planejo tudo, você só aproveita" },
+    { emoji: "💋", titulo: "Vale beijos ilimitados", detalhe: "Válido pra sempre" },
+  ],
+
+  // ---------- RASPADINHA ----------
+  raspadinha:
+`🎁 Seu presente de verdade está comigo!
+
+Vem me dar um abraço pra buscar 😘`,
 };
 </script>
 
 <!-- ====================================================================== -->
 
 <div id="ceu"></div>
+
+<!-- Desenhos reutilizáveis dos carrapatinhos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tk-ele" viewBox="-56 -48 112 92" overflow="visible">
+    <g class="pernas" stroke="#5a3a2a" stroke-width="4" stroke-linecap="round"><use href="#perninhas"/></g>
+    <ellipse rx="38" ry="34" fill="#a7826b"/>
+    <ellipse cy="-30" rx="14" ry="9" fill="#7d5b48"/>
+    <use href="#rostinho"/>
+  </symbol>
+  <symbol id="tk-ela" viewBox="-56 -48 112 92" overflow="visible">
+    <g class="pernas" stroke="#8c4a64" stroke-width="4" stroke-linecap="round"><use href="#perninhas"/></g>
+    <ellipse rx="34" ry="31" fill="#f48fb1"/>
+    <ellipse cy="-27" rx="13" ry="8" fill="#e06a95"/>
+    <g transform="translate(14 -34)" fill="#ff3d71"><path d="M0 0 L-12 -8 L-12 8Z"/><path d="M0 0 L12 -8 L12 8Z"/><circle r="4"/></g>
+    <use href="#rostinho"/>
+  </symbol>
+</svg>
+
+<!-- Trava: só abre no dia -->
+<div id="trava">
+  <div class="trava-casal">
+    <span class="balao-fixo">Ainda não, carrapatinha! 🤫</span>
+    <svg><use href="#tk-ele"/></svg>
+    <span class="meio">💗</span>
+    <svg><use href="#tk-ela"/></svg>
+  </div>
+  <div id="trava-espera">
+    <div class="cadeado">🔒</div>
+    <h1 class="script">Calma, curiosa!</h1>
+    <p class="sub">Essa surpresa só abre no dia <b id="trava-data"></b>.<br>Volta aqui quando o contador zerar 💕</p>
+    <div class="contador">
+      <div class="bloco"><b id="t-dias">0</b><small>dias</small></div>
+      <div class="bloco"><b id="t-horas">00</b><small>horas</small></div>
+      <div class="bloco"><b id="t-min">00</b><small>minutos</small></div>
+      <div class="bloco"><b id="t-seg">00</b><small>segundos</small></div>
+    </div>
+  </div>
+  <div id="trava-senha">
+    <div class="cadeado">🔐</div>
+    <h1 class="script">Chegou o dia!</h1>
+    <p class="sub" id="dica-senha"></p>
+    <input id="senha-input" type="text" inputmode="numeric" placeholder="Digite a senha" autocomplete="off">
+    <div id="senha-erro"></div>
+    <button class="botao" id="senha-btn">Entrar 💖</button>
+  </div>
+</div>
+
+<canvas id="fogos"></canvas>
+
+<div class="modal" id="modal">
+  <div class="modal-papel">
+    <button class="modal-x" id="modal-x">×</button>
+    <div id="modal-conteudo"></div>
+  </div>
+</div>
 
 <div id="abertura">
   <div class="envelope">
@@ -352,6 +574,7 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
       <p class="data">1 ANO DE NÓS DOIS</p>
     </div>
     <a href="#tempo" class="seta">⌄</a>
+    <div class="mascote andando" style="--dur:22s"><div class="vira"><svg><use href="#tk-ela"/></svg></div></div>
   </section>
 
   <section id="tempo">
@@ -376,6 +599,7 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
       <h3 id="saudacao"></h3>
       <div id="texto-carta"></div>
       <div class="assinatura" id="assinatura"></div>
+      <div class="mascote" style="top:-50px;right:16px"><svg><use href="#tk-ele"/></svg></div>
     </div>
   </section>
 
@@ -383,6 +607,7 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
     <h2 class="titulo script revelar">Nossa história</h2>
     <p class="subtitulo revelar">Alguns dos momentos que fizeram esse ano ser tão especial.</p>
     <div class="linha" id="linha"></div>
+    <div class="mascote andando" style="--dur:26s"><div class="vira"><svg><use href="#tk-ele"/></svg></div></div>
   </section>
 
   <section id="fotos">
@@ -495,6 +720,7 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
     <h2 class="titulo script revelar">Razões pelas quais eu te amo</h2>
     <p class="subtitulo revelar">Toque nas cartinhas pra descobrir (spoiler: são muito mais que essas).</p>
     <div class="cartas-razoes revelar" id="cartas-razoes"></div>
+    <div class="mascote" style="right:5%;bottom:20px"><svg><use href="#tk-ela"/></svg></div>
   </section>
 
   <section id="frases">
@@ -509,6 +735,29 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
     <ul class="promessas" id="promessas"></ul>
   </section>
 
+  <section id="abra-quando">
+    <h2 class="titulo script revelar">Abra quando...</h2>
+    <p class="subtitulo revelar">Cartinhas pra você abrir sempre que precisar. Hoje, amanhã ou daqui a um ano.</p>
+    <div class="envelopes revelar" id="envelopes"></div>
+    <div class="mascote" style="left:4%;bottom:18px"><svg><use href="#tk-ela"/></svg></div>
+  </section>
+
+  <section id="vales-sec">
+    <h2 class="titulo script revelar">Vales-presente</h2>
+    <p class="subtitulo revelar" id="vales-dica">Toque num vale para resgatar. Cada um só pode ser usado uma vez, então escolha bem 😉</p>
+    <div class="vales revelar" id="vales"></div>
+    <div class="mascote andando" style="--dur:28s"><div class="vira"><svg><use href="#tk-ele"/></svg></div></div>
+  </section>
+
+  <section id="raspadinha">
+    <h2 class="titulo script revelar">Uma surpresa pra você</h2>
+    <p class="subtitulo revelar">Raspe com o dedo pra descobrir ✨</p>
+    <div class="raspa revelar">
+      <p class="premio" id="premio"></p>
+      <canvas id="raspa-canvas"></canvas>
+    </div>
+  </section>
+
   <section id="pergunta">
     <div id="perguntando">
       <h2 class="titulo script revelar">Uma última pergunta...</h2>
@@ -521,8 +770,10 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
     <div id="resposta">
       <h2 class="titulo script">Eu sabia! 🥰</h2>
       <p class="subtitulo">Feliz 1 ano, <span class="apelido"></span>. Te amo infinitamente.</p>
-      <div style="font-size:80px;animation:flutuar 2s infinite">💑</div>
+      <div class="trava-casal" style="margin-top:20px"><svg><use href="#tk-ele"/></svg><span class="meio">💞</span><svg><use href="#tk-ela"/></svg></div>
     </div>
+    <div class="mascote" id="m-ele-final" style="left:6%;bottom:24px"><svg><use href="#tk-ele"/></svg></div>
+    <div class="mascote" id="m-ela-final" style="right:6%;bottom:24px"><svg><use href="#tk-ela"/></svg></div>
   </section>
 </main>
 
@@ -552,6 +803,247 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
   $("#saudacao").textContent = `Para você, ${C.apelido}`;
   $("#assinatura").textContent = C.assinatura;
   document.querySelectorAll(".apelido").forEach(e => e.textContent = C.apelido);
+
+  const params = new URLSearchParams(location.search);
+  const previa = params.has("previa");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  /* ---------- Fogos de artifício ---------- */
+  const fc = $("#fogos"), fx = fc.getContext("2d");
+  let particulas = [], foguetes = [], fogosAte = 0, fogosRodando = false;
+  const coresFogos = ["#ff4d7e", "#ffb3c8", "#f6c56f", "#ffffff", "#ff8fab", "#ff3d71", "#ffd1dc"];
+  const G = 0.06;
+  function tamanhoFogos() {
+    fc.width = innerWidth * dpr; fc.height = innerHeight * dpr;
+    fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener("resize", tamanhoFogos); tamanhoFogos();
+  const sorteia = arr => arr[Math.floor(Math.random() * arr.length)];
+  function lancar() {
+    const alvo = innerHeight * (0.12 + Math.random() * 0.35);
+    foguetes.push({ x: innerWidth * (0.12 + Math.random() * 0.76), y: innerHeight,
+      vy: -Math.sqrt(2 * G * (innerHeight - alvo)), cor: sorteia(coresFogos) });
+  }
+  function explodir(x, y, cor) {
+    const coracao = Math.random() < 0.45, n = coracao ? 90 : 75;
+    const escala = Math.min(innerWidth, 700) / 700;
+    for (let i = 0; i < n; i++) {
+      let vx, vy;
+      if (coracao) {
+        const t = (i / n) * Math.PI * 2;
+        vx = 16 * Math.pow(Math.sin(t), 3) * 0.3 * escala;
+        vy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.3 * escala;
+      } else {
+        const a = Math.random() * Math.PI * 2, v = (1 + Math.random() * 4) * escala;
+        vx = Math.cos(a) * v; vy = Math.sin(a) * v;
+      }
+      particulas.push({ x, y, vx, vy, vida: 1, cor: Math.random() < 0.25 ? sorteia(coresFogos) : cor });
+    }
+  }
+  function loopFogos() {
+    fx.globalCompositeOperation = "destination-out";
+    fx.fillStyle = "rgba(0,0,0,0.22)";
+    fx.fillRect(0, 0, innerWidth, innerHeight);
+    fx.globalCompositeOperation = "lighter";
+    foguetes = foguetes.filter(f => {
+      f.y += f.vy; f.vy += G;
+      fx.fillStyle = f.cor; fx.beginPath(); fx.arc(f.x, f.y, 2.5, 0, 7); fx.fill();
+      if (f.vy >= 0) { explodir(f.x, f.y, f.cor); return false; }
+      return true;
+    });
+    particulas = particulas.filter(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.035; p.vx *= 0.985; p.vy *= 0.985; p.vida -= 0.011;
+      fx.globalAlpha = Math.max(p.vida, 0);
+      fx.fillStyle = p.cor; fx.beginPath(); fx.arc(p.x, p.y, 2.3, 0, 7); fx.fill();
+      fx.globalAlpha = 1;
+      return p.vida > 0;
+    });
+    if (Date.now() < fogosAte && Math.random() < 0.07) lancar();
+    if (particulas.length || foguetes.length || Date.now() < fogosAte) requestAnimationFrame(loopFogos);
+    else { fogosRodando = false; fx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+  function fogos(ms = 5000) {
+    fogosAte = Date.now() + ms;
+    for (let i = 0; i < 4; i++) setTimeout(lancar, i * 220);
+    if (!fogosRodando) { fogosRodando = true; requestAnimationFrame(loopFogos); }
+  }
+
+  /* ---------- Trava até o dia ---------- */
+  const trava = $("#trava");
+  const T = C.travarAte;
+  const liberaEm = T ? new Date(T.ano, T.mes - 1, T.dia, T.hora || 0, 0, 0) : null;
+  const normaliza = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+  function abrirTrava(comFogos) {
+    trava.classList.add("aberta");
+    if (comFogos) fogos(3500);
+    setTimeout(() => trava.remove(), 1300);
+  }
+  function pedirSenhaOuAbrir(comFogos) {
+    if (C.senha && localStorage.getItem("senha-ok") !== "1") {
+      $("#trava-espera").style.display = "none";
+      $("#trava-senha").style.display = "flex";
+      $(".balao-fixo").textContent = "Agora sim! Só falta a senha 🔑";
+      $("#dica-senha").textContent = C.dicaSenha || "";
+      if (comFogos) fogos(2500);
+    } else {
+      abrirTrava(comFogos);
+    }
+  }
+  $("#senha-btn").onclick = () => {
+    const inp = $("#senha-input");
+    if (normaliza(inp.value) === normaliza(C.senha)) {
+      localStorage.setItem("senha-ok", "1");
+      abrirTrava(true);
+    } else {
+      $("#senha-erro").textContent = "Hmm, não é essa 😅 Tenta de novo!";
+      inp.classList.remove("tremer"); void inp.offsetWidth; inp.classList.add("tremer");
+    }
+  };
+  $("#senha-input").addEventListener("keydown", e => { if (e.key === "Enter") $("#senha-btn").click(); });
+
+  if (previa || !liberaEm) {
+    trava.remove();
+    if (previa) {
+      const tag = document.createElement("div");
+      tag.className = "tag-previa"; tag.textContent = "👀 modo prévia (só você vê)";
+      document.body.appendChild(tag);
+    }
+  } else {
+    $("#trava-data").textContent = `${pad(T.dia)}/${pad(T.mes)}`;
+    let travaIntervalo = null, primeira = true;
+    const tickTrava = () => {
+      const falta = liberaEm - new Date();
+      if (falta <= 0) {
+        clearInterval(travaIntervalo);
+        pedirSenhaOuAbrir(!primeira);
+        return true;
+      }
+      $("#t-dias").textContent = Math.floor(falta / 86400000);
+      $("#t-horas").textContent = pad(Math.floor(falta / 3600000) % 24);
+      $("#t-min").textContent = pad(Math.floor(falta / 60000) % 60);
+      $("#t-seg").textContent = pad(Math.floor(falta / 1000) % 60);
+      return false;
+    };
+    if (!tickTrava()) { primeira = false; travaIntervalo = setInterval(tickTrava, 1000); }
+  }
+
+  /* ---------- Modal ---------- */
+  const modal = $("#modal");
+  function abrirModal(html) { $("#modal-conteudo").innerHTML = html; modal.classList.add("aberto"); }
+  function fecharModal() { modal.classList.remove("aberto"); }
+  $("#modal-x").onclick = fecharModal;
+  modal.addEventListener("click", e => { if (e.target === modal) fecharModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") fecharModal(); });
+
+  /* ---------- Abra quando... ---------- */
+  $("#envelopes").innerHTML = C.abraQuando.map((a, i) => `
+    <div class="env" data-i="${i}">
+      <span class="selo-env">${a.emoji}</span>
+      <small>Abra quando</small>
+      <b>${a.titulo}</b>
+    </div>`).join("");
+  document.querySelectorAll(".env").forEach(env => env.onclick = () => {
+    const a = C.abraQuando[env.dataset.i];
+    env.classList.add("lida");
+    abrirModal(`<div class="modal-emoji">${a.emoji}</div><small>Abra quando</small><h3>${a.titulo}</h3>
+      <p class="msg">${a.mensagem}</p><p class="assin">${C.nomeDele} ❤</p>`);
+  });
+
+  /* ---------- Vales ---------- */
+  const CHAVE_VALES = "vales-resgatados";
+  if (params.has("zerar")) localStorage.removeItem(CHAVE_VALES);
+  let resgatados = previa ? [] : JSON.parse(localStorage.getItem(CHAVE_VALES) || "[]");
+  if (C.whatsapp) $("#vales-dica").textContent = "Toque num vale para resgatar. Quando você resgatar, eu recebo o aviso na hora 😉";
+  $("#vales").innerHTML = C.vales.map((v, i) => `
+    <div class="vale${resgatados.includes(i) ? " resgatado" : ""}" data-i="${i}">
+      <span class="ico">${v.emoji}</span>
+      <div class="txt"><b>${v.titulo}</b><small>${v.detalhe}</small></div>
+      <span class="carimbo">RESGATADO</span>
+    </div>`).join("");
+  document.querySelectorAll(".vale").forEach(el => el.onclick = () => {
+    if (el.classList.contains("resgatado")) return;
+    const i = Number(el.dataset.i), v = C.vales[i];
+    abrirModal(`<div class="modal-emoji">${v.emoji}</div><small>Vale-presente</small><h3>${v.titulo}</h3>
+      <p>${v.detalhe}</p><button class="botao" id="confirma-vale">Resgatar agora 💕</button>`);
+    $("#confirma-vale").onclick = () => {
+      fecharModal();
+      el.classList.add("resgatado");
+      resgatados.push(i);
+      if (!previa) localStorage.setItem(CHAVE_VALES, JSON.stringify(resgatados));
+      chuva(40);
+      if (C.whatsapp) {
+        const txt = `Oi, amor! Quero resgatar meu vale: ${v.emoji} ${v.titulo} 💕`;
+        window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`, "_blank");
+      }
+    };
+  });
+
+  /* ---------- Raspadinha ---------- */
+  $("#premio").textContent = C.raspadinha;
+  const rc = $("#raspa-canvas"), rx = rc.getContext("2d");
+  let raspando = false, raspou = false, ultimo = null, movimentos = 0, raspaPronta = false;
+  function prepararRaspa() {
+    const r = rc.getBoundingClientRect();
+    if (!r.width) return;
+    rc.width = r.width * dpr; rc.height = r.height * dpr;
+    rx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rx.globalCompositeOperation = "source-over";
+    const g = rx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0, "#d9a441"); g.addColorStop(0.5, "#f6d891"); g.addColorStop(1, "#c98f2e");
+    rx.fillStyle = g; rx.fillRect(0, 0, r.width, r.height);
+    rx.fillStyle = "rgba(255,255,255,.35)"; rx.font = "18px serif";
+    for (let y = 22; y < r.height; y += 34) for (let x = (y / 34 % 2) * 20 + 10; x < r.width; x += 40) rx.fillText("♥", x, y);
+    rx.fillStyle = "#7a1238"; rx.font = "600 22px Poppins, sans-serif"; rx.textAlign = "center";
+    rx.fillText("Raspe aqui ✨", r.width / 2, r.height / 2 + 8);
+    raspaPronta = true;
+  }
+  function pontoRaspa(e) {
+    const r = rc.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function raspar(p) {
+    rx.globalCompositeOperation = "destination-out";
+    rx.lineWidth = 44; rx.lineCap = "round"; rx.lineJoin = "round";
+    rx.beginPath();
+    rx.moveTo((ultimo || p).x, (ultimo || p).y); rx.lineTo(p.x + 0.1, p.y);
+    rx.stroke();
+    ultimo = p;
+    if (++movimentos % 15 === 0) conferirRaspa();
+  }
+  function conferirRaspa() {
+    if (raspou) return;
+    const d = rx.getImageData(0, 0, rc.width, rc.height).data;
+    let limpos = 0, total = 0;
+    for (let i = 3; i < d.length; i += 4 * 24) { total++; if (d[i] < 50) limpos++; }
+    if (limpos / total > 0.5) {
+      raspou = true;
+      rc.style.opacity = 0;
+      setTimeout(() => rc.remove(), 900);
+      chuva(70); fogos(2500);
+    }
+  }
+  rc.addEventListener("pointerdown", e => {
+    if (!raspaPronta) prepararRaspa();
+    raspando = true; ultimo = null; rc.setPointerCapture(e.pointerId); raspar(pontoRaspa(e));
+  });
+  rc.addEventListener("pointermove", e => { if (raspando) raspar(pontoRaspa(e)); });
+  const pararRaspa = () => { raspando = false; ultimo = null; conferirRaspa(); };
+  rc.addEventListener("pointerup", pararRaspa);
+  rc.addEventListener("pointercancel", pararRaspa);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(prepararRaspa);
+  addEventListener("resize", () => { if (!movimentos && !raspou) prepararRaspa(); });
+
+  /* ---------- Carrapatinhos: falam quando tocados ---------- */
+  const falas = ["Te amo! ❤", "Oi, carrapatinha! 👋", "Rola mais pra baixo 👇", "Psiu... você é linda 😳",
+                 "Grudadinhos pra sempre!", "Cadê meu beijo? 😘", "Feliz 1 ano! 🎉", "Você é minha pessoa 💕"];
+  document.querySelectorAll(".mascote").forEach(m => m.addEventListener("click", e => {
+    e.stopPropagation();
+    m.querySelectorAll(".balao").forEach(b => b.remove());
+    const b = document.createElement("span");
+    b.className = "balao"; b.textContent = sorteia(falas);
+    m.appendChild(b);
+    setTimeout(() => b.remove(), 2400);
+  }));
 
   /* ---------- Corações subindo no fundo ---------- */
   const ceu = $("#ceu");
@@ -801,7 +1293,9 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
   $("#btn-sim").onclick = () => {
     $("#perguntando").style.display = "none";
     $("#resposta").style.display = "block";
+    ["#m-ele-final", "#m-ela-final"].forEach(s => $(s).style.display = "none");
     chuva(150);
+    fogos(8000);
   };
 
   /* ---------- Revelar ao rolar ---------- */
