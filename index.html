@@ -132,7 +132,46 @@
   .gifs{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-width:1000px}
   .gifs img{width:min(300px,85vw);border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.4);border:4px solid rgba(255,179,200,.5)}
   /* animação romântica feita em CSS (funciona mesmo sem gifs) */
-  .cena{position:relative;width:min(340px,85vw);height:240px;border-radius:18px;overflow:hidden;
+  .gif-card{width:min(300px,85vw)}
+  .gif-card figcaption{font-family:'Great Vibes',cursive;font-size:28px;color:var(--rosa-claro);margin-top:10px}
+  .anim{display:block;width:100%;aspect-ratio:300/220;border-radius:18px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.4);border:4px solid rgba(255,179,200,.5)}
+  .anim *{transform-box:fill-box}
+  .anim .olhos{transform-origin:center;animation:piscarOlho 4s infinite}
+  @keyframes piscarOlho{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+  /* carrapatinhos */
+  .tk-ele{animation:abracoEle 3.2s ease-in-out infinite}
+  .tk-ela{animation:abracoEla 3.2s ease-in-out infinite}
+  @keyframes abracoEle{0%,15%,85%,100%{transform:translateX(0) rotate(0)}40%,60%{transform:translateX(22px) rotate(8deg) scale(1.03,.97)}}
+  @keyframes abracoEla{0%,15%,85%,100%{transform:translateX(0) rotate(0)}40%,60%{transform:translateX(-22px) rotate(-8deg) scale(1.03,.97)}}
+  .carrapatos .pernas{transform-origin:center;animation:mexer .35s ease-in-out infinite alternate}
+  @keyframes mexer{to{transform:scaleX(1.06) rotate(2deg)}}
+  .pop-coracao{transform-origin:center;transform:scale(0);animation:popCoracao 3.2s ease-in-out infinite}
+  @keyframes popCoracao{0%,35%{transform:scale(0)}48%{transform:scale(1.9)}55%,62%{transform:scale(1.6)}75%,100%{transform:scale(0)}}
+  .pop-mini{transform-origin:center;opacity:0;animation:popMini 3.2s ease-out infinite}
+  .pop-mini.m2{animation-name:popMini2}
+  @keyframes popMini{0%,45%{transform:translate(0,0) scale(.3);opacity:0}55%{opacity:1}85%,100%{transform:translate(-55px,-30px) scale(.7);opacity:0}}
+  @keyframes popMini2{0%,45%{transform:translate(0,0) scale(.3);opacity:0}55%{opacity:1}85%,100%{transform:translate(55px,-30px) scale(.7);opacity:0}}
+  .nome-svg{font-family:'Great Vibes',cursive;font-size:22px;fill:#7a1238;text-anchor:middle}
+
+  /* ursinho */
+  .urso .braco-e,.urso .braco-d{transform-box:view-box}
+  .urso .braco-e{transform-origin:122px 150px;animation:bracoE 2.6s ease-in-out infinite}
+  .urso .braco-d{transform-origin:178px 150px;animation:bracoD 2.6s ease-in-out infinite}
+  @keyframes bracoE{0%,20%,100%{transform:rotate(0)}45%,75%{transform:rotate(95deg)}}
+  @keyframes bracoD{0%,20%,100%{transform:rotate(0)}45%,75%{transform:rotate(-95deg)}}
+  .urso-coracao use{transform-origin:center;animation:coracaoCresce 2.6s ease-in-out infinite}
+  @keyframes coracaoCresce{0%,20%,100%{transform:scale(1.3)}45%,75%{transform:scale(2.6)}}
+
+  /* carregando amor */
+  .carregando{background:linear-gradient(135deg,#ffe3ec,#ffc2d4);color:#7a1238;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+  .carregando-coracao{font-size:54px;animation:batida 1.1s ease-in-out infinite}
+  .carregando p{font-weight:600;font-size:15px}
+  .barra{width:80%;height:16px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.1)}
+  .barra-cheia{height:100%;width:0;background:linear-gradient(90deg,#ff8fab,#ff3d71);border-radius:10px;transition:width .1s linear}
+  .carregando b{font-family:'Playfair Display',serif;font-size:24px}
+
+  .cena{position:relative;
         background:linear-gradient(#1b0b33,#5c1239 70%,#ff8fab);box-shadow:0 15px 40px rgba(0,0,0,.4);border:4px solid rgba(255,179,200,.5)}
   .cena .lua{position:absolute;top:22px;right:34px;width:46px;height:46px;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px #fff3c4}
   .cena .estrela{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:piscar 2s infinite}
@@ -233,7 +272,7 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
   ],
 
   // GIFs: coloque arquivos .gif na pasta "gifs" e liste aqui.
-  // (A animação do casal sob a lua sempre aparece, mesmo sem gifs.)
+  // (Opcional: as 4 animações fofas já aparecem sem precisar de nenhum gif.)
   gifs: [
     // "gifs/abraco.gif",
     // "gifs/beijo.gif",
@@ -355,10 +394,100 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
   <section id="gif-sec">
     <h2 class="titulo script revelar">Eu e você</h2>
     <div class="gifs revelar" id="gifs">
-      <div class="cena" id="cena">
-        <div class="lua"></div>
-        <div class="par">👩‍❤️‍👨</div>
-      </div>
+
+      <!-- 1) Carrapatinho e carrapatinha se abraçando -->
+      <figure class="gif-card">
+        <svg viewBox="0 0 300 220" class="anim carrapatos">
+          <defs>
+            <radialGradient id="fundoRosa" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ffe3ec"/><stop offset="1" stop-color="#ffb3c8"/></radialGradient>
+            <g id="perninhas">
+              <line x1="-30" y1="-8" x2="-48" y2="-16"/><line x1="-33" y1="6" x2="-52" y2="8"/><line x1="-28" y1="20" x2="-44" y2="32"/>
+              <line x1="30" y1="-8" x2="48" y2="-16"/><line x1="33" y1="6" x2="52" y2="8"/><line x1="28" y1="20" x2="44" y2="32"/>
+            </g>
+            <g id="rostinho">
+              <g class="olhos">
+                <circle cx="-12" cy="-6" r="8" fill="#fff"/><circle cx="12" cy="-6" r="8" fill="#fff"/>
+                <circle cx="-11" cy="-5" r="4.8" fill="#2a0a1c"/><circle cx="13" cy="-5" r="4.8" fill="#2a0a1c"/>
+                <circle cx="-9.5" cy="-7" r="1.6" fill="#fff"/><circle cx="14.5" cy="-7" r="1.6" fill="#fff"/>
+              </g>
+              <ellipse cx="-22" cy="8" rx="6" ry="3.5" fill="#ff5c8a" opacity=".55"/>
+              <ellipse cx="22" cy="8" rx="6" ry="3.5" fill="#ff5c8a" opacity=".55"/>
+              <path d="M-5 9 Q0 14 5 9" stroke="#2a0a1c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </g>
+            <path id="coracao" d="M0 6 C0 -4 -14 -4 -14 5 C-14 13 -4 18 0 23 C4 18 14 13 14 5 C14 -4 0 -4 0 6Z"/>
+          </defs>
+          <rect width="300" height="220" fill="url(#fundoRosa)"/>
+          <ellipse cx="150" cy="180" rx="110" ry="10" fill="#e88aa5" opacity=".35"/>
+          <g transform="translate(150 40)"><use href="#coracao" class="pop-coracao" fill="#ff3d71"/></g>
+          <g transform="translate(150 40)"><use href="#coracao" class="pop-mini m1" fill="#ff7aa2"/></g>
+          <g transform="translate(150 40)"><use href="#coracao" class="pop-mini m2" fill="#ff7aa2"/></g>
+          <!-- ele -->
+          <g transform="translate(96 128) scale(1.3)"><g class="tk-ele">
+            <g class="pernas" stroke="#5a3a2a" stroke-width="4" stroke-linecap="round"><use href="#perninhas"/></g>
+            <ellipse rx="38" ry="34" fill="#a7826b"/>
+            <ellipse cy="-30" rx="14" ry="9" fill="#7d5b48"/>
+            <use href="#rostinho"/>
+          </g></g>
+          <!-- ela -->
+          <g transform="translate(204 128) scale(1.3)"><g class="tk-ela">
+            <g class="pernas" stroke="#8c4a64" stroke-width="4" stroke-linecap="round"><use href="#perninhas"/></g>
+            <ellipse rx="34" ry="31" fill="#f48fb1"/>
+            <ellipse cy="-27" rx="13" ry="8" fill="#e06a95"/>
+            <g transform="translate(14 -34)" fill="#ff3d71"><path d="M0 0 L-12 -8 L-12 8Z"/><path d="M0 0 L12 -8 L12 8Z"/><circle r="4"/></g>
+            <use href="#rostinho"/>
+          </g></g>
+          <text x="96" y="211" class="nome-svg" id="svg-nome-ele">Ele</text>
+          <text x="204" y="211" class="nome-svg" id="svg-nome-ela">Ela</text>
+        </svg>
+        <figcaption>O carrapatinho e a carrapatinha</figcaption>
+      </figure>
+
+      <!-- 2) Ursinho: te amo deeeste tamanho -->
+      <figure class="gif-card">
+        <svg viewBox="0 0 300 220" class="anim urso">
+          <rect width="300" height="220" fill="#fff1d6"/>
+          <g class="urso-coracao" transform="translate(150 40)"><use href="#coracao" fill="#ff3d71" transform="scale(1.3)"/></g>
+          <!-- braços (atrás do corpo) -->
+          <line class="braco-e" x1="122" y1="150" x2="98" y2="186" stroke="#b07a4f" stroke-width="20" stroke-linecap="round"/>
+          <line class="braco-d" x1="178" y1="150" x2="202" y2="186" stroke="#b07a4f" stroke-width="20" stroke-linecap="round"/>
+          <!-- corpo -->
+          <ellipse cx="150" cy="172" rx="44" ry="40" fill="#c48a5a"/>
+          <ellipse cx="150" cy="180" rx="26" ry="24" fill="#f0d0a8"/>
+          <!-- cabeça -->
+          <circle cx="118" cy="76" r="15" fill="#c48a5a"/><circle cx="118" cy="76" r="7" fill="#f0a8a8"/>
+          <circle cx="182" cy="76" r="15" fill="#c48a5a"/><circle cx="182" cy="76" r="7" fill="#f0a8a8"/>
+          <circle cx="150" cy="108" r="42" fill="#c48a5a"/>
+          <ellipse cx="150" cy="122" rx="18" ry="13" fill="#f0d0a8"/>
+          <ellipse cx="150" cy="116" rx="6" ry="4.5" fill="#3a2418"/>
+          <path d="M144 126 Q150 132 156 126" stroke="#3a2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <g class="olhos"><circle cx="134" cy="100" r="5" fill="#3a2418"/><circle cx="166" cy="100" r="5" fill="#3a2418"/>
+            <circle cx="135.5" cy="98.5" r="1.6" fill="#fff"/><circle cx="167.5" cy="98.5" r="1.6" fill="#fff"/></g>
+          <ellipse cx="124" cy="116" rx="6" ry="3.5" fill="#ff7aa2" opacity=".6"/>
+          <ellipse cx="176" cy="116" rx="6" ry="3.5" fill="#ff7aa2" opacity=".6"/>
+        </svg>
+        <figcaption>Te amo deeeeeste tamanho!</figcaption>
+      </figure>
+
+      <!-- 3) Carregando amor -->
+      <figure class="gif-card">
+        <div class="anim carregando">
+          <div class="carregando-coracao">💗</div>
+          <p>Carregando amor por você...</p>
+          <div class="barra"><div class="barra-cheia" id="barra-cheia"></div></div>
+          <b id="porcentagem">0%</b>
+        </div>
+        <figcaption>Erro: amor grande demais 😅</figcaption>
+      </figure>
+
+      <!-- 4) Casal sob a lua -->
+      <figure class="gif-card">
+        <div class="anim cena" id="cena">
+          <div class="lua"></div>
+          <div class="par">👩‍❤️‍👨</div>
+        </div>
+        <figcaption>Nós dois, sob a mesma lua</figcaption>
+      </figure>
+
     </div>
   </section>
 
@@ -609,6 +738,24 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
     e.style.animationDelay = i * 0.5 + "s";
     cena.appendChild(e);
   }
+  $("#svg-nome-ele").textContent = C.nomeDele;
+  $("#svg-nome-ela").textContent = C.nomeDela;
+
+  // Barra "carregando amor": enche até 100%, mostra ∞ e recomeça
+  let pct = 0;
+  const barra = $("#barra-cheia"), txtPct = $("#porcentagem");
+  (function carregar() {
+    if (pct <= 100) {
+      barra.style.width = pct + "%";
+      txtPct.textContent = pct + "%";
+      pct += 2;
+      setTimeout(carregar, pct > 90 ? 120 : 45);
+    } else {
+      txtPct.textContent = "∞ %";
+      setTimeout(() => { pct = 0; carregar(); }, 2200);
+    }
+  })();
+
   C.gifs.forEach(src => {
     const img = new Image();
     img.src = src; img.alt = "gif romântico";
