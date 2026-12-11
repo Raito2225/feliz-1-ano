@@ -129,6 +129,7 @@
   .polaroid .foto{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f2d5dd}
   .polaroid .sem-foto{width:100%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffd1dc,#ff8fab);color:#7a1238;font-size:13px;padding:10px;gap:6px}
   .polaroid .sem-foto span{font-size:44px}
+  .polaroid .data-foto{display:block;font-size:11px;letter-spacing:2px;color:#b0476d;margin-top:10px;text-transform:uppercase}
   .polaroid figcaption{font-family:'Great Vibes',cursive;color:#5c1239;font-size:25px;margin-top:10px;line-height:1.1}
 
   #lightbox{position:fixed;inset:0;background:rgba(15,2,9,.94);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
@@ -364,14 +365,14 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
   // Fotos: coloque os arquivos na pasta "fotos" e ajuste os nomes e as legendas.
   // Se a foto não existir, aparece um espaço rosa lembrando de colocar a foto.
   fotos: [
-    { arquivo: "fotos/01.jpg", legenda: "O dia em que eu te pedi em namoro 💍" },
-    { arquivo: "fotos/02.jpeg", legenda: "Nosso aniversário “na mesma data” 🎂" },
-    { arquivo: "fotos/03.jpeg", legenda: "Futebol por você (e eu nem gosto) ⚽" },
-    { arquivo: "fotos/04.jpeg", legenda: "Seu dia de skin care… em mim 😂" },
-    { arquivo: "fotos/05.jpeg", legenda: "TCC aprovado com 10! 🎓" },
-    { arquivo: "fotos/06.jpeg", legenda: "Juntos na União do Vegetal 🌿" },
-    { arquivo: "fotos/07.jpeg", legenda: "Um dia de praia com você 🌊" },
-    { arquivo: "fotos/08.jpeg", legenda: "Amo o seu sorriso, e amo você muito mais ❤" },
+    { arquivo: "fotos/01.jpg",  data: "Dez/2025",   legenda: "O dia em que eu te pedi em namoro 💍" },
+    { arquivo: "fotos/02.jpeg", data: "21/12/2025", legenda: "Nosso aniversário “na mesma data” 🎂" },
+    { arquivo: "fotos/07.jpeg", data: "Dez/2025",   legenda: "Um dia de praia com você 🌊" },
+    { arquivo: "fotos/04.jpeg", data: "Mar/2026",   legenda: "Seu dia de skin care… em mim 😂" },
+    { arquivo: "fotos/03.jpeg", data: "Jun/2026",   legenda: "Futebol por você (e eu nem gosto) ⚽" },
+    { arquivo: "fotos/06.jpeg", data: "Jun/2026",   legenda: "Juntos na União do Vegetal 🌿" },
+    { arquivo: "fotos/05.jpeg", data: "Ago/2026",   legenda: "TCC aprovado com 10! 🎓" },
+    { arquivo: "fotos/08.jpeg", data: "Ago/2026",   legenda: "Amo o seu sorriso, e amo você muito mais ❤" },
   ],
 
   // GIFs: coloque arquivos .gif na pasta "gifs" e liste aqui.
@@ -384,10 +385,13 @@ Eu te amo hoje, amanhã e em todos os dias que vierem.`,
   // Linha do tempo: momentos marcantes do relacionamento.
   momentos: [
     { quando: "Dez/2025", titulo: "O pedido", texto: "O dia em que eu te pedi em namoro e você disse sim. O começo de tudo." },
+    { quando: "21/Dez/2025", titulo: "Nosso aniversário “na mesma data”", texto: "Nem dez dias de namoro e a gente já descobriu que até o calendário sabia que a gente combinava." },
+    { quando: "Dez/2025", titulo: "Um dia de praia", texto: "Sol, mar e você do meu lado. Precisa de mais alguma coisa?" },
     { quando: "Jan/2026", titulo: "Nosso primeiro Ano Novo juntos", texto: "A virada de 2025 para 2026 ao seu lado. O melhor jeito de começar um ano." },
-    { quando: "Coincidência?", titulo: "Nosso aniversário “na mesma data”", texto: "Até o calendário já sabia que a gente combinava." },
-    { quando: "Que conquista!", titulo: "TCC aprovado com 10", texto: "Eu vi de pertinho o quanto você se dedicou. Te ver brilhar com nota máxima foi uma das maiores alegrias do meu ano." },
-    { quando: "Nossos dias", titulo: "Futebol, skin care e praia", texto: "Futebol (mesmo eu não gostando), skin care em mim, dias de praia... Com você, qualquer programa vira o meu favorito." },
+    { quando: "Mar/2026", titulo: "Skin care... em mim 😂", texto: "O dia em que eu virei seu cliente de skin care. E, confesso, até gostei." },
+    { quando: "Jun/2026", titulo: "Futebol (mesmo eu não gostando)", texto: "Porque qualquer programa vira o meu favorito quando é com você." },
+    { quando: "Jun/2026", titulo: "Juntos na União do Vegetal", texto: "Um dia especial, lado a lado." },
+    { quando: "Ago/2026", titulo: "TCC aprovado com 10", texto: "Eu vi de pertinho o quanto você se dedicou. Te ver brilhar com nota máxima foi uma das maiores alegrias do meu ano." },
     { quando: "Dez/2026", titulo: "1 ano!", texto: "E isso é só o começo da nossa história." },
   ],
 
@@ -1190,7 +1194,8 @@ Vem me dar um abraço pra buscar 😘`,
     };
     const cap = document.createElement("figcaption");
     cap.textContent = f.legenda;
-    fig.append(img, cap);
+    if (f.data) { const dt = document.createElement("span"); dt.className = "data-foto"; dt.textContent = f.data; fig.append(dt); }
+    fig.prepend(img); fig.append(cap);
     fig.onclick = () => { if (!fig.dataset.semFoto) abrirLightbox(idx); };
     galeria.appendChild(fig);
   });
@@ -1201,7 +1206,7 @@ Vem me dar um abraço pra buscar 😘`,
   function abrirLightbox(i) {
     lbIdx = i;
     $("#lb-img").src = C.fotos[i].arquivo;
-    $("#lb-leg").textContent = C.fotos[i].legenda;
+    $("#lb-leg").textContent = C.fotos[i].legenda + (C.fotos[i].data ? `  ·  ${C.fotos[i].data}` : "");
     lb.classList.add("aberto");
   }
   function mover(dir) {
